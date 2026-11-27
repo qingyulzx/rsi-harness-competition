@@ -1,0 +1,5 @@
+**/__pycache__
+**/*.pyc
+offline_host.py
+README.md
+tests/

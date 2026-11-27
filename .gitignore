@@ -1,0 +1,4 @@
+/versions/*/vendor/
+/versions/*/baselines/
+/versions/*/harness.py
+__pycache__/
