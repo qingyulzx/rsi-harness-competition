@@ -5,6 +5,7 @@
 - [v0.4.0 源码及复现说明](versions/v0.4.0/README.md)：按宿主预算设计候选，实测后由模型决定取舍。见 [v0.4.0 实验记录](docs/rsi-harness-experiment-record-0.4.0.md)。
 - [v0.4.1 单候选对照](versions/v0.4.1/README.md)：每轮只训练一个候选，保留实测后决策。见 [v0.4.1 实验记录](docs/rsi-harness-experiment-record-0.4.1.md)。
 - [27B 对照试运行方案](docs/rsi-harness-experiment-plan-27b.md) 与 [v0.3.0 离线训练记录](docs/rsi-harness-experiment-record-0.3.0.md)。
+- [v0.4.2](versions/v0.4.2/README.md) · [试运行说明](docs/rsi-harness-experiment-record-0.4.2.md)
 
 本仓库不包含训练与评测数据、检查点、运行产物或密钥。赛事提供的入口、SDK 与基线来源见各版本说明；源码版本与比赛提交的 Docker 镜像需一一对应。
 
