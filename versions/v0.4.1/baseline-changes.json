@@ -1,0 +1,201 @@
+{
+  "sdk": "7afd282d6b5fd889d64d0515a67d169806970e36200689b18d2040026167a4af",
+  "entrypoint": "6ef17e7dfd73558daf8464f7be8b1e963ccf103c76638c623911ec5c334c93f5",
+  "baselines": {
+    "baselines/__init__.py": {
+      "from": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+      "to": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+      "changes": []
+    },
+    "baselines/configs/A.json": {
+      "from": "a358949911cfcb38b5d483acad41843243fe264b26f0470e1c64c495da4ab202",
+      "to": "a358949911cfcb38b5d483acad41843243fe264b26f0470e1c64c495da4ab202",
+      "changes": []
+    },
+    "baselines/configs/B.json": {
+      "from": "ecbee0f2dd0a6ec9b262f1fd830f8031b79b202cebfd56c12e47f10b19c87b06",
+      "to": "ecbee0f2dd0a6ec9b262f1fd830f8031b79b202cebfd56c12e47f10b19c87b06",
+      "changes": []
+    },
+    "baselines/configs/C.json": {
+      "from": "bbdfc7cac9cea81fe578db9ab1e1b398140723bb1c70353d9a9de4544187f4d3",
+      "to": "bbdfc7cac9cea81fe578db9ab1e1b398140723bb1c70353d9a9de4544187f4d3",
+      "changes": []
+    },
+    "baselines/data.py": {
+      "from": "6099e312829ac3aaf48209ec1f618532c4a8552fedf73f09cf31c8876261db65",
+      "to": "9ba4c01a0196ebe7380f5dbf77951dcb6e5e2e21cfa93989a4387e57bd13a49c",
+      "changes": [
+        [
+          1,
+          1,
+          [
+            "from functools import lru_cache\n"
+          ]
+        ],
+        [
+          32,
+          32,
+          [
+            "@lru_cache(maxsize=4096)\n",
+            "def _feature_path(path):\n",
+            "    return json.dumps(path, ensure_ascii=False, separators=(\",\", \":\"))\n",
+            "\n",
+            "\n"
+          ]
+        ],
+        [
+          41,
+          42,
+          [
+            "                visit(value[key], path + ((\"key\", key),), depth + 1)\n"
+          ]
+        ],
+        [
+          44,
+          45,
+          [
+            "                visit(child, path + ((\"index\", index),), depth + 1)\n"
+          ]
+        ],
+        [
+          46,
+          47,
+          [
+            "            paths.append(_feature_path(path))\n"
+          ]
+        ],
+        [
+          50,
+          51,
+          [
+            "    visit(inputs, (), 0)\n"
+          ]
+        ]
+      ]
+    },
+    "baselines/model.py": {
+      "from": "325026d80747eb36f39c8df1be02b640ae21b3cd082827c66aacbdf273dd61c5",
+      "to": "0fb8d140aabce8c40518660ddc5f8d62ff19d1cf58d41855afc233660d9af126",
+      "changes": [
+        [
+          97,
+          98,
+          [
+            "    def fit(self, x, y, epochs, *, class_index=None, class_weight=1.0,\n",
+            "            huber_delta=None, over_weight=1.0, under_weight=1.0):\n"
+          ]
+        ],
+        [
+          123,
+          124,
+          [
+            "                    logp = np.log(np.maximum(probabilities[np.arange(len(indices)), expected], 1e-300))\n",
+            "                    weights = np.where(expected == class_index, class_weight, 1.0) if class_index is not None else None\n",
+            "                    loss_sum -= float((logp if weights is None else logp * weights).sum())\n"
+          ]
+        ],
+        [
+          126,
+          127,
+          [
+            "                    if weights is None:\n",
+            "                        delta /= len(indices)\n",
+            "                    else:\n",
+            "                        delta *= (weights / weights.sum())[:, None]\n"
+          ]
+        ],
+        [
+          129,
+          131,
+          [
+            "                    if huber_delta is None and over_weight == under_weight == 1.0:\n",
+            "                        loss_sum += float(np.sum(error ** 2))\n",
+            "                        delta = (2 * error / len(indices))[:, None]\n",
+            "                    else:\n",
+            "                        weights = np.where(error > 0, over_weight, under_weight)\n",
+            "                        bounded = error if huber_delta is None else np.clip(error, -huber_delta, huber_delta)\n",
+            "                        losses = bounded ** 2 + 2 * np.abs(bounded) * np.abs(error - bounded)\n",
+            "                        loss_sum += float(np.dot(losses, weights))\n",
+            "                        delta = (2 * bounded * weights / weights.sum())[:, None]\n"
+          ]
+        ]
+      ]
+    },
+    "baselines/predict.py": {
+      "from": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+      "to": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+      "changes": []
+    },
+    "baselines/train.py": {
+      "from": "6257f0b13f1f0614f06f602ae59fa3da4d6e242497cf7e98ae7dece878d38a6b",
+      "to": "0690d2429143867fd61beedc36c0176059947ea97c7e8b4fa3a4ccebf4dac8f2",
+      "changes": [
+        [
+          21,
+          21,
+          [
+            "def nasa_log_score(error):\n",
+            "    \"\"\"log(1 + NASA score): same ordering and no exponential overflow.\"\"\"\n",
+            "    penalty = np.where(error < 0, -error / 13.0, error / 10.0)\n",
+            "    with np.errstate(divide=\"ignore\"):\n",
+            "        individual = penalty + np.log(-np.expm1(-penalty))\n",
+            "    return float(np.logaddexp.reduce(individual, initial=0.0))\n",
+            "\n",
+            "\n"
+          ]
+        ],
+        [
+          36,
+          37,
+          [
+            "    result = {\"mae\": float(np.mean(np.abs(error))), \"rmse\": float(np.sqrt(np.mean(error ** 2)))}\n",
+            "    if model.meta.get(\"profile\") == \"C\":\n",
+            "        result[\"log1p_nasa\"] = nasa_log_score(error)\n",
+            "    return result\n"
+          ]
+        ],
+        [
+          40,
+          41,
+          [
+            "              learning_rate=None, batch_size=None, seed=None, stage_id=\"baseline\", label_provenance=None,\n",
+            "              objective=None):\n"
+          ]
+        ],
+        [
+          96,
+          96,
+          [
+            "    fit_args = {}\n",
+            "    if objective is not None:\n",
+            "        mode = objective[\"kind\"]\n",
+            "        if mode == \"class_weight\" and config[\"task\"] == \"classification\":\n",
+            "            fit_args.update(class_index=classes.index(objective[\"label\"]), class_weight=objective[\"weight\"])\n",
+            "        elif mode == \"huber\" and config[\"task\"] == \"regression\":\n",
+            "            fit_args[\"huber_delta\"] = objective[\"delta\"]\n",
+            "        elif mode == \"asymmetric\" and config[\"task\"] == \"regression\":\n",
+            "            fit_args.update(over_weight=objective[\"over\"], under_weight=objective[\"under\"])\n",
+            "        elif mode != \"baseline\":\n",
+            "            raise ValueError(\"objective is not compatible with task\")\n"
+          ]
+        ],
+        [
+          99,
+          100,
+          [
+            "        loss = model.fit(train[\"x\"], train[\"y\"], 1, **fit_args)[0]\n"
+          ]
+        ],
+        [
+          126,
+          127,
+          [
+            "                      \"requested_epochs\": count, \"classes\": model.meta[\"classes\"],\n",
+            "                      \"objective\": objective or {\"kind\": \"baseline\"}},\n"
+          ]
+        ]
+      ]
+    }
+  }
+}

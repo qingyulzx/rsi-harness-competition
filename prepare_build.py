@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, required=True, help="Unpacked official B baseline root")
     parser.add_argument("--sdk", type=Path, required=True, help="Official Harness SDK 1.0.4 tar.gz")
-    parser.add_argument("--version", choices=["v0.2.0", "v0.3.0", "v0.4.0"], required=True)
+    parser.add_argument("--version", choices=["v0.2.0", "v0.3.0", "v0.4.0", "v0.4.1"], required=True)
     args = parser.parse_args()
     target = Path(__file__).resolve().parent / "versions" / args.version
     manifest = json.loads((target / "baseline-changes.json").read_text(encoding="utf-8"))
