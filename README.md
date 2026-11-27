@@ -8,6 +8,8 @@
 - [v0.4.2](versions/v0.4.2/README.md) · [试运行说明](docs/rsi-harness-experiment-record-0.4.2.md)
 - [v0.2.1](versions/v0.2.1/README.md) · [试运行说明](docs/rsi-harness-experiment-record-0.2.1.md)
 - [v0.2.2](versions/v0.2.2/README.md) · [试运行说明](docs/rsi-harness-experiment-record-0.2.2.md)
+- [v0.2.3](versions/v0.2.3/README.md) · [试运行说明](docs/rsi-harness-experiment-record-0.2.3.md)
+- [v0.2.4](versions/v0.2.4/README.md) · [试运行说明](docs/rsi-harness-experiment-record-0.2.4.md)
 
 本仓库不包含训练与评测数据、检查点、运行产物或密钥。赛事提供的入口、SDK 与基线来源见各版本说明；源码版本与比赛提交的 Docker 镜像需一一对应。
 

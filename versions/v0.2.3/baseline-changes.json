@@ -1,0 +1,93 @@
+{
+  "sdk": "7afd282d6b5fd889d64d0515a67d169806970e36200689b18d2040026167a4af",
+  "entrypoint": "6ef17e7dfd73558daf8464f7be8b1e963ccf103c76638c623911ec5c334c93f5",
+  "baselines": {
+    "baselines/__init__.py": {
+      "from": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+      "to": "3363d6112a78e5b4de3508da13e543708fc6a9019c65f3c8bcecb5178a321d7a",
+      "changes": []
+    },
+    "baselines/configs/A.json": {
+      "from": "a358949911cfcb38b5d483acad41843243fe264b26f0470e1c64c495da4ab202",
+      "to": "a358949911cfcb38b5d483acad41843243fe264b26f0470e1c64c495da4ab202",
+      "changes": []
+    },
+    "baselines/configs/B.json": {
+      "from": "ecbee0f2dd0a6ec9b262f1fd830f8031b79b202cebfd56c12e47f10b19c87b06",
+      "to": "ecbee0f2dd0a6ec9b262f1fd830f8031b79b202cebfd56c12e47f10b19c87b06",
+      "changes": []
+    },
+    "baselines/configs/C.json": {
+      "from": "bbdfc7cac9cea81fe578db9ab1e1b398140723bb1c70353d9a9de4544187f4d3",
+      "to": "bbdfc7cac9cea81fe578db9ab1e1b398140723bb1c70353d9a9de4544187f4d3",
+      "changes": []
+    },
+    "baselines/data.py": {
+      "from": "6099e312829ac3aaf48209ec1f618532c4a8552fedf73f09cf31c8876261db65",
+      "to": "9ba4c01a0196ebe7380f5dbf77951dcb6e5e2e21cfa93989a4387e57bd13a49c",
+      "changes": [
+        [
+          1,
+          1,
+          [
+            "from functools import lru_cache\n"
+          ]
+        ],
+        [
+          32,
+          32,
+          [
+            "@lru_cache(maxsize=4096)\n",
+            "def _feature_path(path):\n",
+            "    return json.dumps(path, ensure_ascii=False, separators=(\",\", \":\"))\n",
+            "\n",
+            "\n"
+          ]
+        ],
+        [
+          41,
+          42,
+          [
+            "                visit(value[key], path + ((\"key\", key),), depth + 1)\n"
+          ]
+        ],
+        [
+          44,
+          45,
+          [
+            "                visit(child, path + ((\"index\", index),), depth + 1)\n"
+          ]
+        ],
+        [
+          46,
+          47,
+          [
+            "            paths.append(_feature_path(path))\n"
+          ]
+        ],
+        [
+          50,
+          51,
+          [
+            "    visit(inputs, (), 0)\n"
+          ]
+        ]
+      ]
+    },
+    "baselines/model.py": {
+      "from": "325026d80747eb36f39c8df1be02b640ae21b3cd082827c66aacbdf273dd61c5",
+      "to": "325026d80747eb36f39c8df1be02b640ae21b3cd082827c66aacbdf273dd61c5",
+      "changes": []
+    },
+    "baselines/predict.py": {
+      "from": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+      "to": "80e6787cd862dfefd85cd6bfcd73b5577dd90e202dd3d5bb9f18a52761807452",
+      "changes": []
+    },
+    "baselines/train.py": {
+      "from": "6257f0b13f1f0614f06f602ae59fa3da4d6e242497cf7e98ae7dece878d38a6b",
+      "to": "6257f0b13f1f0614f06f602ae59fa3da4d6e242497cf7e98ae7dece878d38a6b",
+      "changes": []
+    }
+  }
+}
